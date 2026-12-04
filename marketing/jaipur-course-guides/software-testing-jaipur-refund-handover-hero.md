@@ -1,0 +1,1 @@
+Generate a 1920 × 1080 editorial photograph of a fictional shop order receipt, two refund slips and a laptop displaying a simple ledger on a Jaipur office desk. Natural light, no people, no headline, no personal or financial account details. Target `assets/images/blog/software-testing-jaipur-refund-handover.webp`. Review the generated asset before adding its alt text.
