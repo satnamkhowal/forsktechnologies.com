@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Choosing a Django course in Jaipur with a repair history project | Forsk Technologies</title>
+<meta name="description" content="Compare Django backend courses in Jaipur by modelling repair tickets, preserving status history and testing how a workshop reports reopened jobs.">
+<link rel="canonical" href="https://forsktechnologies.com/blog/django-backend-course-jaipur/">
+<style>body{max-width:46rem;margin:auto;padding:1.5rem;font:1.1rem/1.65 system-ui;color:#182a41}h1,h2{line-height:1.2}</style>
+</head>
+<body>
+<nav><a href="/blog.html">Forsk Technologies blog</a></nav>
+<main>
+<h1>Choosing a Django course in Jaipur with a repair history project</h1>
+<p>A technician marks a repair complete on Monday. The customer brings the item back on Wednesday. When the manager reruns Monday’s report, the repair has vanished. A Django course demo can use this case to show why a team needs both the current status and a record of earlier decisions.</p>
+<h2>Start with the questions the workshop asks</h2>
+<p>The front desk wants to know what needs attention today. The manager wants to count the tickets completed on Monday. Give the class two fictional tickets. Both were completed on Monday and only one reopened on Wednesday. Monday’s count should still be two. Wednesday’s active queue should contain one. Sketch the two lists first, then ask which facts the application needs to preserve.</p>
+<h2>Build a timeline in Django</h2>
+<p>Use a ticket model for the repair reference and a related event model for each change. Store the ticket reference, new status and event time. Give events a consistent order when times match. Ask the learner to display the history in Django’s admin and retrieve the latest event for the active queue. For the Monday report, count distinct tickets with a completion event during Monday in Jaipur local time. If a ticket closes twice on that day it contributes one ticket to this particular report.</p>
+<h2>Test the day boundary</h2>
+<p>Add a third ticket completed at 00:01 on Tuesday. It belongs in Tuesday’s figures. Now reopen the first repair again after another completion and check that the timeline still explains each visit. Ask a classmate to run the migrations and tests against an empty practice database. A useful handover includes the sample events, expected daily totals and the precise definition of a completed ticket. Compare course providers by asking who reviews the database design and whether students revise their queries after a failed test.</p>
+<p>Forsk Technologies lists its software office on Madhyam Marg in Mansarovar. Confirm the classroom venue with the institute arranging your demo. <a href="/software-company-in-jaipur/">Jaipur software office details</a>.</p>
+<p>Related reading: <a href="/blog/php-backend-course-jaipur/">Compare PHP courses in Jaipur with a print shop quotation</a>.</p>
+</main>
+</body>
+</html>
