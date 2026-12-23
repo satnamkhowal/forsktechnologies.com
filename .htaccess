@@ -1,0 +1,4 @@
+RewriteEngine On
+RewriteRule ^student-profiles/(?:[a-z0-9-]+/?)?$ student-profiles/index.php [END]
+RewriteRule ^student-profiles/sitemap\.xml$ student-profiles/index.php [END]
+RewriteRule ^student-profiles/(?:profile\.css|form\.js)$ - [END]
