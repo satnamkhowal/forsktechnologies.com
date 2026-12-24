@@ -42,7 +42,7 @@ if(PHP_SAPI==='cli'){
 }
 ini_set('display_errors','0');
 header('X-Content-Type-Options: nosniff');
-header("Content-Security-Policy: default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
+header("Content-Security-Policy: default-src 'none'; img-src 'self'; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
 header('Referrer-Policy: no-referrer');
 $path=parse_url($_SERVER['REQUEST_URI'],PHP_URL_PATH);
 if(!preg_match('~^(/(?:[a-zA-Z0-9._-]+/)*student-profiles/)([a-z0-9.-]*)/?$~D',$path,$m)){http_response_code(404);exit;}
@@ -149,8 +149,13 @@ if($person['kind']==='placed'){$entity['jobTitle']=$person['role'];$entity['work
 <meta property="og:type" content="profile"><meta property="og:url" content="<?=esc($canonical)?>">
 <script type="application/ld+json"><?=json_encode(['@context'=>'https://schema.org','@type'=>'ProfilePage','url'=>$canonical,'mainEntity'=>$entity],JSON_HEX_TAG|JSON_UNESCAPED_SLASHES)?></script>
 <?php endif ?>
-<style>:root{--accent:<?=$color?>}</style><link rel="stylesheet" href="<?=esc($base)?>profile.css?v=4">
-</head><body><header><a href="<?=esc(substr($base,0,-strlen('student-profiles/')))?>"><?=esc($brand)?></a><a href="<?=esc($base)?>">Student profiles</a><a href="<?=esc($base)?>login/">Student login ↗</a></header><main>
+<link rel="stylesheet" href="<?=esc($base)?>profile.css?v=6">
+</head><body><header><div class="top"><a class="brand" href="/"><img src="/assets/images/logo/forsk-technologies-horizontal-logo-blue-black-green-ai-agi-white-background.png" alt="<?=esc($brand)?>"></a>
+<nav aria-label="Main"><a href="/">Home</a>
+<a href="/portfolio.html">Portfolio</a>
+<a href="/contact.html">Contact</a></nav>
+<a class="access" href="<?=esc($base)?><?=$account?'account':'login'?>/"><?=$account?'My account':'Student login ↗'?></a></div></header>
+<main><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="<?=esc($base)?>">Student profiles</a><?php if($slug): ?> / <?=esc($person?$person['name']:$title)?><?php endif ?></nav>
 <?php if($person): ?>
 <article class="<?=esc($person['kind'])?>">
 <section class="hero"><div class="badge"><?=esc($types[$person['kind']])?></div>
@@ -214,7 +219,7 @@ $labels=['current'=>'Current students','alumni'=>'Alumni','placed'=>'Placed stud
 $notes=['current'=>'Coursework and projects in progress','alumni'=>'Graduate portfolios and career journeys','placed'=>'New roles and hiring companies','intern'=>'Internship interests and practical skills'];
 $icons=['current'=>'M2 9l10-5 10 5-10 5z M6 11v6q6 5 12 0v-6 M22 9v8','alumni'=>'M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z','placed'=>'M3 7h18v13H3z M8 7V4h8v3 M3 11q9 5 18 0 M12 12v4','intern'=>'M8 6l-6 6 6 6 M16 6l6 6-6 6 M14 3l-4 18'];
 ?>
-<section class="hero"><span class="badge"><?=esc($brand)?> / Community</span><h1><?=$filter?$labels[$slug]:'Student profiles'?></h1>
+<section class="hero"><div class="visual " aria-hidden="true"><img src="/assets/images/business_consulting_hero_image_1.webp" alt=""></div><span class="badge"><?=esc($brand)?> / Community</span><h1><?=$filter?$labels[$slug]:'Student profiles'?></h1>
 <p><?=$filter?$notes[$slug]:'Meet the people behind the projects. Explore their coursework, internships and first roles.'?></p>
 <a class="button" href="<?=esc($base)?>register/<?=$filter?'?type='.$slug:''?>">Create your profile ↗</a> <a class="light" href="<?=esc($base)?>login/">Student login →</a></section>
 <nav class="paths" aria-label="Browse by profile type">
@@ -231,4 +236,4 @@ $icons=['current'=>'M2 9l10-5 10 5-10 5z M6 11v6q6 5 12 0v-6 M22 9v8','alumni'=>
 <?php foreach(array_slice(explode(',',$s['skills']),0,4) as $skill): ?><span class="tag"><?=esc(trim($skill))?></span><?php endforeach ?></div></a>
 <?php endforeach ?></div><?php endforeach ?>
 <?php if(!$students): ?><section class="empty"><h2>Have a project to share?</h2><p>Verified profiles will appear here. Use your enrolment ID to submit your work.</p><a href="<?=esc($base)?>register/">Join the directory →</a></section><?php endif; endif ?>
-</main></body></html>
+</main><footer><div class="bottom"><strong><?=esc($brand)?></strong><nav aria-label="Students"><a href="<?=esc($base)?>">Student profiles</a><a href="<?=esc($base)?>register/">Register</a><a href="<?=esc($base)?>login/">Sign in</a></nav></div></footer></body></html>
