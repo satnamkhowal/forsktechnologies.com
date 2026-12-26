@@ -1,4 +1,9 @@
 RewriteEngine On
+
+# Retire copied Techco staff templates until verified Forsk team records are available.
+# Preserve historical team links by sending them to the verified company overview.
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$ [NC]
+RewriteRule ^team(?:-details)?(?:\.html)?/?$ /about.html [R=301,L,NE,NC]
 RewriteRule ^student-profiles/(?:[a-z0-9-]+/?)?$ student-profiles/index.php [END]
 RewriteRule ^student-profiles/sitemap\.xml$ student-profiles/index.php [END]
 RewriteRule ^student-profiles/(?:profile\.css|form\.js)$ - [END]
