@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
+Sitemap: https://forsktechnologies.com/sitemap.xml
 Sitemap: https://forsktechnologies.com/student-profiles/sitemap.xml
