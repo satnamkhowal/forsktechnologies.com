@@ -170,3 +170,34 @@
   };
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready);else ready();
 })();
+
+
+;(function (w, d) {
+  'use strict';
+  if (!/^(www\.)?forsktechnologies\.com$/.test(w.location.hostname) || w.grootMetaPixelLoaded) return;
+  if (navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+  w.grootMetaPixelLoaded = true;
+  if (!w.fbq) {
+    var n = w.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+    if (!w._fbq) w._fbq = n;
+    n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
+    var s = d.createElement('script'); s.async = true;
+    s.src = 'https://connect.facebook.net/en_US/fbevents.js';
+    d.head.appendChild(s);
+  }
+  var pixels = ['1224488060560935'];
+  pixels.forEach(function (id) {
+    w.fbq('set', 'autoConfig', false, id);
+    w.fbq('init', id);
+    w.fbq('trackSingle', id, 'PageView', {brand: 'Forsk Technologies'});
+  });
+  d.addEventListener('click', function (event) {
+    var link = event.target.closest && event.target.closest('a[href]');
+    if (!link) return;
+    var href = link.getAttribute('href') || '';
+    var method = /^tel:/i.test(href) ? 'Phone' : (href.indexOf('https://wa.me/') === 0 || href.indexOf('https://api.whatsapp.com/') === 0) ? 'WhatsApp' : '';
+    if (method) pixels.forEach(function (id) {
+      w.fbq('trackSingle', id, 'Contact', {brand: 'Forsk Technologies', contact_method: method});
+    });
+  });
+})(window, document);
