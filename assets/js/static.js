@@ -201,3 +201,28 @@
     });
   });
 })(window, document);
+
+;(function (w, d) {
+  'use strict';
+  if (!/^(www\.)?forsktechnologies\.com$/.test(w.location.hostname) || w.grootAnalyticsLoaded) return;
+  if (navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+  w.grootAnalyticsLoaded = true;
+  var id = 'G-0NZP9S8FC3';
+  w.dataLayer = w.dataLayer || [];
+  w.gtag = w.gtag || function () { w.dataLayer.push(arguments); };
+  if (!d.querySelector('script[src*="googletagmanager.com/gtag/js"]')) {
+    var tag = d.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    d.head.appendChild(tag);
+    w.gtag('js', new Date());
+  }
+  w.gtag('config', id);
+  d.addEventListener('click', function (e) {
+    var link = e.target.closest && e.target.closest('a[href]');
+    if (!link) return;
+    var href = link.getAttribute('href') || '';
+    var method = /^tel:/i.test(href) ? 'Phone' : /^https:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(href) ? 'WhatsApp' : '';
+    if (method) w.gtag('event', 'contact_click', {send_to: id, contact_method: method});
+  });
+})(window, document);
