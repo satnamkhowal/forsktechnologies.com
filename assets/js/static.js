@@ -185,7 +185,7 @@
     s.src = 'https://connect.facebook.net/en_US/fbevents.js';
     d.head.appendChild(s);
   }
-  var pixels = ['1224488060560935'];
+  var pixels = ['3322178771311420', '1224488060560935'];
   pixels.forEach(function (id) {
     w.fbq('set', 'autoConfig', false, id);
     w.fbq('init', id);
